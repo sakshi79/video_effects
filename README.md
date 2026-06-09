@@ -1,6 +1,8 @@
 # Real-Time Video Effects
 
-A real-time webcam video processing application built with **C++** and **OpenCV**. Apply a variety of image filters and effects to your live camera feed using simple keyboard shortcuts. Includes face detection, edge detection, artistic filters, and more. Checkout a web version of the app [here](https://sakshi79.github.io/faceapp.html).
+A real-time webcam video processing application built with **C++** and **OpenCV**. Apply a variety of image filters and effects to your live camera feed using simple keyboard shortcuts. Includes face detection, edge detection, artistic filters, and more. Check out a web version of the app [here](https://sakshi79.github.io/faceapp.html).
+
+For details on implementation and examples, check out the report [here](https://github.com/sakshi79/video_effects/blob/main/CS_5330_Project_1.pdf).
 
 ---
 
