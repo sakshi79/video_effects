@@ -150,7 +150,7 @@ int blur5x5_2( cv::Mat &src, cv::Mat &dst)
     int cols = src.cols;
 
     // Horizontal Pass
-    for(int y=2; y<rows-2; y++)
+    for(int y=0; y<rows; y++)
     {
         const cv::Vec3b* srcRow = src.ptr<cv::Vec3b>(y);
         cv::Vec3b* tmpRow = temp.ptr<cv::Vec3b>(y);
