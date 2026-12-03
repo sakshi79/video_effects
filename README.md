@@ -32,7 +32,17 @@ Built as a project for CS 5330 (Pattern Recognition and Computer Vision) at Nort
 | `s` | Save current frame to file          |
 | `q` | Quit                                |
 
-**Performance:** the optimized 5×5 blur runs about 6× faster than the naive implementation (0.79 s → 0.13 s per image).
+**Performance:** the 5×5 Gaussian kernel is the outer product of `[1 2 4 2 1]` with itself, so the optimized blur runs it as two separable 1×5 passes (10 taps per pixel instead of 25) with row-pointer access instead of per-pixel `at<>()`. It runs about 6× faster than the naive 2D version (0.79 s → 0.13 s per image).
+
+---
+
+## Web version
+
+A browser port of the same filters runs live on your webcam: [try it here](https://sakshi79.github.io/faceapp.html).
+
+<p align="center">
+  <img src="assets/web_demo.png" width="100%" alt="Browser version running grayscale and face lock on a live webcam">
+</p>
 
 ---
 
@@ -124,3 +134,23 @@ video_effects/
 - Multiple effects can be toggled on simultaneously and are applied in sequence.
 - Face-aware effects (`r`, `c`, `w`) run face detection internally each frame.
 - Press `s` to save a snapshot; the filename reflects the currently active filter.
+
+---
+
+## Acknowledgements
+
+- Face detection uses OpenCV's pretrained Haar cascade (`haarcascade_frontalface_alt2.xml`), distributed under OpenCV's license, which is kept in the file header.
+- Built with [OpenCV](https://opencv.org).
+
+---
+
+## Citation
+
+```bibtex
+@software{bhatia2026videoeffects,
+  author = {Bhatia, Sakshi},
+  title  = {Real-Time Video Effects},
+  year   = {2026},
+  url    = {https://github.com/sakshi79/video_effects}
+}
+```
