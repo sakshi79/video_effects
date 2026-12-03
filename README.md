@@ -5,8 +5,8 @@ A real-time webcam video processing application built with **C++** and **OpenCV*
 Built as a project for CS 5330 (Pattern Recognition and Computer Vision) at Northeastern University.
 
 <p align="center">
-  <img src="assets/effects_strip.png" width="100%" alt="Gradient magnitude, emboss and color-face effects">
-  <br><sub><i>Left to right: gradient magnitude, emboss, colorized face on a grayscale frame. Demo frames: filters applied to a public YouTube comedy reel.</i></sub>
+  <img src="assets/web_demo.png" width="100%" alt="Browser version running gradient magnitude and face lock on a live webcam">
+  <br><sub><i>Live in the browser: gradient magnitude + face lock on my webcam. <a href="https://sakshi79.github.io/faceapp.html">Try it here</a>.</i></sub>
 </p>
 
 ---
@@ -32,17 +32,12 @@ Built as a project for CS 5330 (Pattern Recognition and Computer Vision) at Nort
 | `s` | Save current frame to file          |
 | `q` | Quit                                |
 
-**Performance:** the 5×5 Gaussian kernel is the outer product of `[1 2 4 2 1]` with itself, so the optimized blur runs it as two separable 1×5 passes (10 taps per pixel instead of 25) with row-pointer access instead of per-pixel `at<>()`. It runs about 6× faster than the naive 2D version (0.79 s → 0.13 s per image).
-
----
-
-## Web version
-
-A browser port of the same filters runs live on your webcam: [try it here](https://sakshi79.github.io/faceapp.html).
-
 <p align="center">
-  <img src="assets/web_demo.png" width="100%" alt="Browser version running grayscale and face lock on a live webcam">
+  <img src="assets/effects_strip.png" width="70%" alt="Emboss and color-face effects">
+  <br><sub><i>Left: emboss. Right: colorized face on a grayscale frame. Demo frames: filters applied to a public YouTube comedy reel.</i></sub>
 </p>
+
+**Performance:** the 5×5 Gaussian kernel is the outer product of `[1 2 4 2 1]` with itself, so the optimized blur runs it as two separable 1×5 passes (10 taps per pixel instead of 25) with row-pointer access instead of per-pixel `at<>()`. It runs about 6× faster than the naive 2D version (0.79 s → 0.13 s per image).
 
 ---
 
@@ -119,7 +114,8 @@ video_effects/
 ├── filter.cpp              # Image filter implementations
 ├── filter.h                # Filter function declarations
 ├── assets/
-│   └── effects_strip.png   # README demo image
+│   ├── web_demo.png        # README image: browser demo
+│   └── effects_strip.png   # README image: emboss + color face
 └── faceDetect/
     ├── faceDetect.cpp      # Face detection logic
     ├── faceDetect.h
